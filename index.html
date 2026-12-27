@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compra de Arquivos Nativos Siemens NX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff6a3d' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+</head>
+<body>
+<header class="bar">
+  <strong>Biblioteca de peças</strong>
+  <nav><a href="#bancada">Bancada</a><a href="#oficina">Oficina</a><a href="#lote">Lote</a></nav>
+</header>
+<main>
+<section class="hero" id="topo">
+  <div class="stage">
+    <canvas id="heroCanvas" aria-label="Redutor de engrenagens em vista explodida que se monta com a rolagem"></canvas>
+    <div class="heroText" id="heroText">
+      <h1>Abra a peça.<br>Veja como foi feita.</h1>
+      <p>Cada modelo guarda a sequência que o criou. O aluno volta no tempo, passo a passo.</p>
+      <a class="btn" href="#bancada">Abrir a bancada</a>
+    </div>
+    <div class="ratio" id="ratio" aria-hidden="true"><b>2:1</b><span>18 dentes movem 36.<br>A saída gira na metade da velocidade.</span></div>
+  </div>
+</section>
+
+<section class="bench" id="bancada">
+  <div class="benchHead"><h2>Bancada</h2><p>Escolha uma peça e clique em qualquer operação da árvore.</p></div>
+  <div class="picker" id="picker" role="group" aria-label="Peças"></div>
+  <div class="work">
+    <aside class="tree">
+      <h3 id="partName"></h3><p id="partLevel" class="mute"></p>
+      <ol id="steps"></ol>
+      <div class="quiz" id="quiz" hidden aria-live="polite"></div>
+      <div class="actions"><button class="btn" id="play">Reproduzir</button><button class="btn ghost" id="challenge">Desafio</button></div>
+    </aside>
+    <div class="view">
+      <canvas id="benchCanvas" aria-label="Visualizador 3D da peça"></canvas>
+      <div class="tools">
+        <button id="tEdges" aria-pressed="true">Arestas</button><button id="tXray" aria-pressed="false">Raio X</button><button id="tSpin" aria-pressed="true">Girar</button>
+        <label id="explodeWrap" hidden>Explodir <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="oficina">
+  <h2>Da árvore<br>para a máquina</h2>
+  <figure class="wide"><video muted loop playsinline preload="metadata" poster="media/2241.jpg" src="media/2241.mp4"></video><figcaption><b>Torneamento.</b> A revolução do eixo escalonado vira este corte.</figcaption></figure>
+  <figure><video muted loop playsinline preload="metadata" poster="media/2237.jpg" src="media/2237.mp4"></video><figcaption><b>Ferramenta.</b> O canto que ela alcança decide o chanfro.</figcaption></figure>
+  <figure><video muted loop playsinline preload="metadata" poster="media/2235.jpg" src="media/2235.mp4"></video><figcaption><b>Fixação.</b> A placa segura a peça e define a referência zero.</figcaption></figure>
+</section>
+
+<section class="lot" id="lote">
+  <h2>Como o lote chega</h2>
+  <p>Arquivos separados por nível, com uma ficha para cada modelo. Exemplo com as peças desta página:</p>
+  <div class="tableWrap"><table><thead><tr><th>Modelo</th><th>Nível</th><th>Passos</th><th>O que o aluno pratica</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<footer><p>Demonstração. Os modelos 3D foram criados para esta página e não são arquivos .prt do Siemens NX. Vídeos: Mixkit, licença gratuita.</p></footer>
+<noscript>Esta demonstração precisa de JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
